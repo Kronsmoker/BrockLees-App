@@ -1,118 +1,110 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import React from 'react';
-import type {PropsWithChildren} from 'react';
+import React, { useState } from 'react';
+import { Image } from 'react-native';
 import {
   SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
   View,
+  Text,
+  FlatList,
+  Pressable,
+  StyleSheet,
 } from 'react-native';
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
+const MENU = [
+  { id: '1', name: 'Chicken Sandwich', price: 9 },
+  { id: '2', name: 'Steak Sandwich', price: 11 },
+  { id: '3', name: 'Salad Bowl', price: 8 },
+  { id: '4', name: 'Soup Cup', price: 5 },
+  { id: '5', name: 'egg salad', price: 6 },
+];
 
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
+export default function App() {
+  const [cart, setCart] = useState<any[]>([]);
 
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-  return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
-  );
-}
-
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
+  const addToCart = (item: any) => {
+    setCart([...cart, item]);
   };
 
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
+    <SafeAreaView style={styles.container}>
+      
+      <View style={styles.header}>
+  <Image
+    source={require('./assets/brocklees.png')}
+    style={styles.logo}
+    resizeMode="contain"
+  />
+  <Text style={styles.title}>BrockLees</Text>
+</View>
+
+      <FlatList
+        data={MENU}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <View>
+              <Text style={styles.name}>{item.name}</Text>
+              <Text>${item.price}</Text>
+            </View>
+
+            <Pressable
+              style={styles.button}
+              onPress={() => addToCart(item)}
+            >
+              <Text style={styles.buttonText}>Add</Text>
+            </Pressable>
+          </View>
+        )}
       />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
+
+      <View style={styles.cart}>
+        <Text>Cart Items: {cart.length}</Text>
+      </View>
+
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
+  container: {
+    flex: 1,
+    padding: 20,
   },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 20,
   },
-  sectionDescription: {
-    marginTop: 8,
+  item: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+    padding: 10,
+    borderWidth: 1,
+    borderRadius: 8,
+  },
+  name: {
     fontSize: 18,
-    fontWeight: '400',
   },
-  highlight: {
-    fontWeight: '700',
+  button: {
+    backgroundColor: 'black',
+    padding: 10,
+    borderRadius: 6,
+  },
+  buttonText: {
+    color: 'white',
+  },
+  cart: {
+    marginTop: 20,
+    padding: 15,
+    borderTopWidth: 1,
+  },
+  header: {
+  alignItems: 'center',
+  marginBottom: 20,
+  },
+
+  logo: {
+    width: 180,
+    height: 180,
   },
 });
-
-export default App;
